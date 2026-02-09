@@ -1,3 +1,8 @@
+CREATE USER IF NOT EXISTS 'app'@'localhost' IDENTIFIED BY 'root1234';
+
+GRANT ALL PRIVILEGES ON rahulshettyacademy.* TO 'app'@'localhost';
+
+FLUSH PRIVILEGES;
 
 CREATE DATABASE rahulshettyacademy;
 use rahulshettyacademy;
