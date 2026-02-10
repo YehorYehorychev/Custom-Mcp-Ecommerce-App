@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { Product } from '../models/Product.js';
-import { ProductRepository } from '../repo/ProductRepository.js';
+import { z } from "zod";
+import type { Product } from "../models/Product.js";
+import { ProductRepository } from "../repo/ProductRepository.js";
 
 export const ProductCreateSchema = z.object({
   sku: z.string().min(1),
@@ -22,7 +22,9 @@ export const ProductUpdateSchema = z.object({
 export class ProductService {
   #repo = new ProductRepository();
 
-  async addProduct(input: z.infer<typeof ProductCreateSchema>): Promise<Product> {
+  async addProduct(
+    input: z.infer<typeof ProductCreateSchema>,
+  ): Promise<Product> {
     const data = ProductCreateSchema.parse(input);
     return this.#repo.create(data);
   }
@@ -31,7 +33,9 @@ export class ProductService {
     return this.#repo.getById(id);
   }
 
-  async updateProduct(input: z.infer<typeof ProductUpdateSchema>): Promise<Product | null> {
+  async updateProduct(
+    input: z.infer<typeof ProductUpdateSchema>,
+  ): Promise<Product | null> {
     const data = ProductUpdateSchema.parse(input);
     const { id, ...patch } = data;
     return this.#repo.updateById(id, patch);
