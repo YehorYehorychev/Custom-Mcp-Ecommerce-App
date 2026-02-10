@@ -1,0 +1,7 @@
+{
+  "chat.mcp.serverSampling": {
+    "mcp-ecommerce-crud/.vscode/mcp.json: my-mcp-server-custom": {
+      "allowedDuringChat": true
+    }
+  }
+}

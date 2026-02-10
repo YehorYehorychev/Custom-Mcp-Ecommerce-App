@@ -21,7 +21,6 @@ out/
 *.tsbuildinfo
 
 # IDE and editor files
-.vscode/
 .idea/
 *.swp
 *.swo

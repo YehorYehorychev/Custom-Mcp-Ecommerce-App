@@ -216,7 +216,7 @@ server.registerResource(
   },
 );
 
-// Start stdio transport
+// Start communication with client
 (async () => {
   const transport = new StdioServerTransport();
   await server.connect(transport);
